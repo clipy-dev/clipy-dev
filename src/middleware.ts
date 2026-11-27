@@ -46,11 +46,13 @@ export function middleware(req: NextRequest) {
   }
 
   // Otherwise this is a tenant host: a Clipy subdomain or a custom domain.
-  // Rewrite to the internal catch-all, passing the full host as the [domain]
-  // segment so the handler can resolve it to a project + current deployment.
+  // Rewrite to the internal /sites/[domain] file server, passing the full host
+  // as the [domain] segment. Using a dedicated /sites prefix means unknown
+  // paths on the platform host itself fall through to a normal Next.js 404
+  // instead of being hijacked by the tenant catch-all.
   const pathWithQuery = `${url.pathname}${url.search}`;
   const rewriteUrl = new URL(
-    `/${encodeURIComponent(hostname)}${pathWithQuery}`,
+    `/sites/${encodeURIComponent(hostname)}${pathWithQuery}`,
     req.url,
   );
 

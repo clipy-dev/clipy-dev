@@ -1,36 +1,13 @@
 import Link from "next/link";
-import { Rocket, Github, UploadCloud, Globe, Zap } from "lucide-react";
+import { Rocket, Github, UploadCloud, Globe, Zap, ShieldCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
   return (
-    <main className="relative mx-auto flex min-h-screen max-w-5xl flex-col px-6">
-      {/* Nav */}
-      <header className="flex items-center justify-between py-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold">
-          <Rocket className="size-5" />
-          Clipy.dev
-        </Link>
-        <nav className="flex items-center gap-2">
-          <Link href="/docs">
-            <Button variant="ghost" size="sm">
-              Docs
-            </Button>
-          </Link>
-          <Link href="/pricing">
-            <Button variant="ghost" size="sm">
-              Pricing
-            </Button>
-          </Link>
-          <Link href="/login">
-            <Button size="sm">Sign in</Button>
-          </Link>
-        </nav>
-      </header>
-
+    <main className="mx-auto max-w-5xl px-6">
       {/* Hero */}
-      <section className="flex flex-1 flex-col items-center justify-center py-24 text-center">
+      <section className="flex flex-col items-center justify-center py-24 text-center">
         <span className="mb-4 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
           Static sites &amp; dynamic apps · now in beta
         </span>
@@ -58,7 +35,7 @@ export default function HomePage() {
       </section>
 
       {/* Features */}
-      <section className="grid gap-6 pb-24 sm:grid-cols-3">
+      <section className="grid gap-6 pb-16 sm:grid-cols-2 lg:grid-cols-4">
         <Feature
           icon={<UploadCloud className="size-5" />}
           title="Instant ZIP uploads"
@@ -71,20 +48,27 @@ export default function HomePage() {
         />
         <Feature
           icon={<Globe className="size-5" />}
-          title="Subdomains & custom domains"
+          title="Subdomains & domains"
           body="A free name.clipy.dev out of the box, with one-click custom domains and HTTPS."
+        />
+        <Feature
+          icon={<ShieldCheck className="size-5" />}
+          title="Secure by default"
+          body="Encrypted secrets, signed webhooks and isolated builds — enterprise-grade from day one."
         />
       </section>
 
-      <footer className="flex items-center justify-between border-t border-border py-8 text-sm text-muted-foreground">
-        <span className="flex items-center gap-1">
-          <Zap className="size-4" /> Clipy.dev
-        </span>
-        <div className="flex gap-4">
-          <Link href="/legal/privacy">Privacy</Link>
-          <Link href="/legal/terms">Terms</Link>
-        </div>
-      </footer>
+      {/* CTA */}
+      <section className="mb-24 rounded-2xl border border-border bg-secondary/30 p-10 text-center">
+        <Zap className="mx-auto mb-3 size-6" />
+        <h2 className="text-2xl font-semibold">Deploy your first site today</h2>
+        <p className="mx-auto mt-2 max-w-md text-muted-foreground">
+          Free to start. No credit card required.
+        </p>
+        <Link href="/login" className="mt-6 inline-block">
+          <Button size="lg">Get started free</Button>
+        </Link>
+      </section>
     </main>
   );
 }
