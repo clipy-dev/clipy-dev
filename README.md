@@ -1,116 +1,103 @@
 # Clipy.dev
 
-A modern website hosting platform (à la Vercel / Netlify) for **static sites**
-and **dynamic apps**. Supports manual ZIP uploads and automatic GitHub-webhook
-deployments, with **Turso (edge SQLite)** as the data core.
+**Open-source, free-forever hosting & deploy platform for AI-built apps.**
 
-> This repository covers **Phase 1 (foundation & database)** and **Phase 2
-> (deployment engine, webhooks & subdomain routing)**.
+Describe an app in your AI coding assistant, point it at Clipy, and go from
+code to a running product — build, HTTPS, domain, logs and metrics, fully
+automated. Clipy.dev is **permanently free** and **100% open source** (MIT).
+
+🌐 Live: https://clipy.dev · 🌍 Bilingual UI (English / 中文)
 
 ---
+
+## Features
+
+- **One-line deploy** — from Claude Code, Cursor, Codex, a GitHub repo, or a ZIP upload
+- **Framework detection** — static, Next.js, Node, Python, or a Dockerfile container
+- **Automatic HTTPS & subdomains** — a free `*.clipy.app` for every project
+- **GitHub auto-deploy** — signed, verified deploys on every push to your production branch
+- **Usage dashboard** — real users, retention, cost and status; you operate the app, not the server
+- **Discover** — publish live apps others can open, not just screenshots
+- **Encrypted secrets** — per-environment env vars, AES-256-GCM at rest
+- **i18n** — English and Traditional Chinese, switchable in the header
 
 ## Tech stack
 
-| Area            | Choice                                              |
-| --------------- | --------------------------------------------------- |
-| Framework       | Next.js 15 (App Router), React 19, TypeScript (strict) |
-| Styling / UI    | Tailwind CSS, shadcn/ui, Lucide icons               |
-| Database / ORM  | Turso (libSQL) + Drizzle ORM + drizzle-zod          |
-| Auth            | Auth.js (NextAuth v5) — GitHub OAuth + Email magic link |
-| Env validation  | `@t3-oss/env-nextjs` + Zod                          |
-| Object storage  | S3-compatible (`@aws-sdk/client-s3`) — AWS S3 or Cloudflare R2 |
+| Area           | Choice                                                     |
+| -------------- | ---------------------------------------------------------- |
+| Framework      | Next.js 15 (App Router), React 19, TypeScript (strict)     |
+| Styling / UI   | Tailwind CSS, Apple-inspired design tokens, Lucide icons   |
+| i18n           | `next-intl` (cookie-based, no URL prefix)                  |
+| Auth           | Auth.js (NextAuth v5) — GitHub OAuth + email magic link    |
+| Database / ORM | Turso (libSQL) + Drizzle ORM + drizzle-zod                 |
+| Object storage | Supabase Storage (S3-compatible REST)                      |
+| Env validation | `@t3-oss/env-nextjs` + Zod                                 |
+| Hosting        | Vercel                                                     |
 
 ---
 
-## 1. Install
+## Getting started
 
 ```bash
-pnpm install \
-  next@15.1.2 react@19.0.0 react-dom@19.0.0 \
-  drizzle-orm @libsql/client drizzle-zod \
-  next-auth@beta @auth/drizzle-adapter nodemailer \
-  @t3-oss/env-nextjs zod \
-  @aws-sdk/client-s3 adm-zip \
-  class-variance-authority clsx tailwind-merge tailwindcss-animate lucide-react
-
-pnpm install -D \
-  typescript @types/node @types/react @types/react-dom @types/adm-zip @types/nodemailer \
-  drizzle-kit tailwindcss postcss autoprefixer eslint eslint-config-next
+git clone https://github.com/clipy-dev/clipy-dev.git
+cd clipy-dev
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-(Or simply `pnpm install` — every pin is already in `package.json`.)
-
-## 2. Configure environment
+### Secrets
 
 ```bash
-cp .env.example .env.local
-# then fill in the values. Generate secrets with:
 openssl rand -base64 32   # AUTH_SECRET
 openssl rand -hex 32      # ENCRYPTION_KEY (AES-256-GCM, 32 bytes)
 ```
 
-## 3. Database migrations
-
-```bash
-pnpm db:generate   # emit SQL from the Drizzle schema into src/db/migrations
-pnpm db:migrate    # apply to Turso (or a local file: DB)
-# pnpm db:studio   # browse the data
-```
-
-For local development you can point `TURSO_DATABASE_URL` at `file:./local.db`
+See `src/env.mjs` for the full validated schema. You'll need a Turso database,
+a GitHub OAuth app, an SMTP server for magic links, and a Supabase Storage
+bucket. For local dev you can point `TURSO_DATABASE_URL` at `file:./local.db`
 and leave `TURSO_AUTH_TOKEN` empty.
 
-## 4. Run
+### Database migrations
 
 ```bash
-pnpm dev
+npm run db:generate   # emit SQL from the Drizzle schema
+npm run db:migrate    # apply to Turso (or a local file: DB)
 ```
 
 ---
 
-## Project structure
+## Internationalization
 
-```text
-src/
-├── app/
-│   ├── (auth)/login/            # Sign-in (GitHub + magic link)
-│   ├── (dashboard)/dashboard/   # Projects, deployments, ZIP upload
-│   ├── (marketing)/             # Landing page
-│   ├── [domain]/[[...path]]/    # Tenant file server (middleware rewrite target)
-│   └── api/
-│       ├── auth/[...nextauth]/  # Auth.js handler
-│       ├── deploy/upload/       # ZIP upload deployment
-│       └── webhooks/github/     # Signed GitHub push webhook
-├── components/{ui,forms,layout}/
-├── db/
-│   ├── schema/                  # users/accounts/sessions/… projects/deployments/env_variables
-│   └── index.ts                 # Turso client + Drizzle instance
-├── lib/
-│   ├── auth.ts                  # Auth.js config
-│   ├── crypto.ts                # AES-256-GCM encrypt/decrypt + HMAC compare
-│   ├── storage.ts               # S3/R2 upload/get/delete utilities
-│   ├── deployment.ts            # Deployment lifecycle engine (+ mock build)
-│   └── utils.ts
-├── middleware.ts                # Hostname → tenant rewrite
-└── env.mjs                      # Validated env vars
-```
+Copy lives in `messages/<locale>.json` (`en`, `zh`). The active locale is
+resolved cookie-first, then from `Accept-Language` ("Auto"), in
+`src/i18n/request.ts`. There is deliberately **no locale URL prefix**, so the
+tenant-subdomain rewrite in `src/middleware.ts` is never affected. To add a
+language, drop in a new `messages/<locale>.json` and extend `locales`.
 
 ## How routing works
 
 1. `src/middleware.ts` inspects the `Host` header on every request.
-2. Root domain (`clipy.dev`, `www.`, `localhost`) → served normally.
+2. Root domain (`clipy.dev`, `www.`, `localhost`, `*.vercel.app`) → served normally.
 3. `*.clipy.dev` or a custom domain → `NextResponse.rewrite` to
-   `/[domain]/[[...path]]`.
-4. That route resolves the host → project → current deployment and streams the
-   matching object out of S3/R2 with correct `Content-Type` + `Cache-Control`.
+   `/sites/[domain]/[[...path]]`.
+4. That route resolves host → project → current deployment and streams the
+   matching object out of storage with correct `Content-Type` + `Cache-Control`.
 
 ## Security notes
 
 - `env_variables.value` and `users.github_token` are stored **encrypted**
   (AES-256-GCM, `src/lib/crypto.ts`). Encrypt before writing; decrypt only in
   memory when needed.
-- GitHub webhooks are verified via `X-Hub-Signature-256` HMAC using a
+- GitHub webhooks are verified via `X-Hub-Signature-256` HMAC with a
   constant-time comparison.
-- ZIP extraction is **zip-slip** guarded (entry paths are validated before
-  writing to disk).
-```
+- ZIP extraction is **zip-slip** guarded (entry paths validated before writing).
+
+## Contributing
+
+Issues and pull requests are welcome. The project is MIT-licensed — read it,
+self-host it, fork it. No lock-in; the platform is yours.
+
+## License
+
+[MIT](./LICENSE) © Clipy.dev contributors
