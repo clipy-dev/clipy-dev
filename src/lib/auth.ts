@@ -59,6 +59,11 @@ export const {
     GitHub({
       clientId: env.GITHUB_ID,
       clientSecret: env.GITHUB_SECRET,
+      // GitHub now returns an RFC 9207 `iss` parameter on the callback. Declare
+      // the expected issuer so oauth4webapi validates it instead of falling back
+      // to the "https://authjs.dev" placeholder (which fails with
+      // CallbackRouteError: unexpected "iss" response parameter value).
+      issuer: "https://github.com/login/oauth",
       // Request repo + email scopes so we can later wire webhooks/deploys.
       authorization: {
         params: { scope: "read:user user:email repo" },
