@@ -14,9 +14,9 @@ export async function Navbar() {
   const t = await getTranslations("nav");
 
   const links = [
+    { href: "/build", label: t("build") },
     { href: "/discover", label: t("discover") },
     { href: "/deploy", label: t("deploy") },
-    { href: "/pricing", label: t("pricing") },
     { href: "/docs", label: t("docs") },
   ];
 

@@ -10,9 +10,9 @@ export async function Footer() {
     {
       heading: t("product"),
       links: [
+        { href: "/build", label: t("build") },
         { href: "/deploy", label: t("deploy") },
         { href: "/discover", label: t("discover") },
-        { href: "/pricing", label: t("pricing") },
         { href: "/docs", label: t("docs") },
       ],
     },

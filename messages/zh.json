@@ -7,14 +7,32 @@
     "signIn": "登入",
     "dashboard": "控制台",
     "language": "語言",
-    "github": "GitHub"
+    "github": "GitHub",
+    "build": "建立"
+  },
+  "build": {
+    "badge": "用 AI 建立",
+    "title": "說出來，Clipy 幫你做。",
+    "subtitle": "告訴 Clipy 你想做什麼，我們把它變成一個真實、可部署的 App，然後直接上線。",
+    "placeholder": "例如：一個有圖表和深色模式的習慣追蹤 App…",
+    "send": "送出",
+    "you": "你",
+    "assistant": "Clipy",
+    "assistantIntro": "很棒的點子！我會這樣幫你做：",
+    "plan1": "建立一個現代、響應式的 Web App 骨架",
+    "plan2": "接上資料模型與核心畫面",
+    "plan3": "部署上線到免費的 clipy.app 子網域",
+    "createCta": "建立這個專案",
+    "creating": "建立中…",
+    "signinNote": "你需要登入以儲存專案。",
+    "modelNote": "即時 AI 生成即將推出——目前會先幫你建立專案並準備好部署。"
   },
   "home": {
     "hero": {
-      "badge": "永久免費 · 開源",
+      "badge": "永久免費 · 開放原始碼",
       "title": "一句 prompt，變成上線的產品。",
       "subtitle": "Clipy.dev 把你的 AI 助手剛寫好的 App 直接變成運行中的網站——build、HTTPS、網域、日誌與數據，全部自動完成。",
-      "ctaPrimary": "立即部署",
+      "ctaPrimary": "開始打造",
       "ctaSecondary": "閱讀文件"
     },
     "tools": {
@@ -48,8 +66,8 @@
     },
     "cta": {
       "title": "在任何地方開發，在 Clipy 上線。",
-      "subtitle": "免信用卡。測試期間 0% 平台抽成。",
-      "button": "立即部署"
+      "subtitle": "永久免費、開放原始碼、免信用卡。",
+      "button": "開始打造"
     }
   },
   "deploy": {
@@ -95,7 +113,7 @@
     "planPeriod": "永久",
     "features": "無限次部署|無限個專案|免費 *.clipy.app 子網域|自動 HTTPS|GitHub 自動部署與 ZIP 上傳|日誌、數據與用量儀表板|發布到探索|加密的機密變數",
     "cta": "開始打造",
-    "ossTitle": "由裡到外，完全開源。",
+    "ossTitle": "由裡到外，完全開放原始碼。",
     "ossBody": "Clipy.dev 的每一行程式碼都是公開的。你可以閱讀、自架、送 PR 或 fork——沒有鎖定，平台是你的。",
     "ossCta": "到 GitHub 點星"
   },
@@ -117,6 +135,7 @@
     "product": "產品",
     "company": "公司",
     "legal": "法律",
+    "build": "建立",
     "deploy": "部署",
     "pricing": "定價",
     "docs": "文件",

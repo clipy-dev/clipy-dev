@@ -8,6 +8,8 @@ import {
   Boxes,
   CheckCircle2,
   Activity,
+  Sparkles,
+  ArrowRight,
 } from "lucide-react";
 
 import { auth, signOut } from "@/lib/auth";
@@ -100,6 +102,25 @@ export default async function DashboardPage() {
         </div>
       </header>
 
+      {/* Build-with-AI banner */}
+      <Link
+        href="/build"
+        className="group mb-8 flex items-center justify-between gap-4 rounded-2xl border border-border bg-gradient-to-br from-brand/10 to-transparent p-6 transition-colors hover:border-brand/40"
+      >
+        <div className="flex items-center gap-4">
+          <div className="flex size-11 items-center justify-center rounded-xl bg-brand/15 text-brand">
+            <Sparkles className="size-5" />
+          </div>
+          <div>
+            <h2 className="font-semibold">Build a new app with AI</h2>
+            <p className="text-sm text-muted-foreground">
+              Describe what you want to make — Clipy scaffolds and deploys it.
+            </p>
+          </div>
+        </div>
+        <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1" />
+      </Link>
+
       {/* Stat cards */}
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
@@ -130,17 +151,23 @@ export default async function DashboardPage() {
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-medium">Your projects</h2>
             <Link href="/dashboard/new">
-              <Button size="sm">New project</Button>
+              <Button size="sm" variant="outline">
+                New project
+              </Button>
             </Link>
           </div>
 
           {myProjects.length === 0 ? (
             <div className="rounded-lg border border-dashed border-border p-12 text-center text-muted-foreground">
               No projects yet.{" "}
-              <Link href="/dashboard/new" className="underline">
-                Create one
+              <Link href="/build" className="text-brand underline">
+                Build one with AI
               </Link>{" "}
-              to deploy your first site.
+              or{" "}
+              <Link href="/dashboard/new" className="underline">
+                create manually
+              </Link>
+              .
             </div>
           ) : (
             <ul className="space-y-3">

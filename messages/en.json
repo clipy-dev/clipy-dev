@@ -7,14 +7,32 @@
     "signIn": "Sign in",
     "dashboard": "Dashboard",
     "language": "Language",
-    "github": "GitHub"
+    "github": "GitHub",
+    "build": "Build"
+  },
+  "build": {
+    "badge": "Build with AI",
+    "title": "Describe it. Clipy builds it.",
+    "subtitle": "Tell Clipy what you want to make. We turn it into a real, deployable app — then ship it live.",
+    "placeholder": "e.g. A habit tracker with charts and a dark mode…",
+    "send": "Send",
+    "you": "You",
+    "assistant": "Clipy",
+    "assistantIntro": "Love it. Here's how I'd build that:",
+    "plan1": "Scaffold a modern, responsive web app",
+    "plan2": "Wire up the data model and the core screens",
+    "plan3": "Deploy it live on a free clipy.app subdomain",
+    "createCta": "Create this project",
+    "creating": "Creating…",
+    "signinNote": "You'll sign in to save your project.",
+    "modelNote": "Live AI generation is coming soon — for now your project is created and ready to deploy."
   },
   "home": {
     "hero": {
       "badge": "Free forever · Open source",
       "title": "From one prompt to a live product.",
       "subtitle": "Clipy.dev turns the app your AI assistant just wrote into a running website — build, HTTPS, domain, logs and metrics, fully automated.",
-      "ctaPrimary": "Deploy now",
+      "ctaPrimary": "Start building",
       "ctaSecondary": "Read the docs"
     },
     "tools": {
@@ -48,8 +66,8 @@
     },
     "cta": {
       "title": "Build anywhere. Launch on Clipy.",
-      "subtitle": "No credit card. 0% platform fee during beta.",
-      "button": "Deploy now"
+      "subtitle": "Free forever. Open source. No credit card.",
+      "button": "Start building"
     }
   },
   "deploy": {
@@ -117,6 +135,7 @@
     "product": "Product",
     "company": "Company",
     "legal": "Legal",
+    "build": "Build",
     "deploy": "Deploy",
     "pricing": "Pricing",
     "docs": "Docs",

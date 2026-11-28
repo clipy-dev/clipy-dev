@@ -23,7 +23,7 @@ export default async function HomePage() {
           {t("hero.subtitle")}
         </p>
         <div className="mt-10 flex animate-fade-up-slow flex-wrap items-center justify-center gap-3">
-          <Link href="/deploy">
+          <Link href="/build">
             <Button size="lg" className="gap-2">
               <Rocket className="size-4" />
               {t("hero.ctaPrimary")}
@@ -133,7 +133,7 @@ export default async function HomePage() {
         <p className="mx-auto mt-3 max-w-md text-muted-foreground">
           {t("cta.subtitle")}
         </p>
-        <Link href="/deploy" className="mt-8 inline-block">
+        <Link href="/build" className="mt-8 inline-block">
           <Button size="lg" className="gap-2">
             <Rocket className="size-4" />
             {t("cta.button")}
