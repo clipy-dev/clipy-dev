@@ -1,0 +1,103 @@
+{
+  "nav": {
+    "discover": "探索",
+    "deploy": "部署",
+    "pricing": "定價",
+    "docs": "文件",
+    "signIn": "登入",
+    "dashboard": "控制台",
+    "language": "語言"
+  },
+  "home": {
+    "hero": {
+      "badge": "公開測試中",
+      "title": "一句 prompt，變成上線的產品。",
+      "subtitle": "Clipy.dev 把你的 AI 助手剛寫好的 App 直接變成運行中的網站——build、HTTPS、網域、日誌與數據，全部自動完成。",
+      "ctaPrimary": "立即部署",
+      "ctaSecondary": "閱讀文件"
+    },
+    "tools": {
+      "title": "不是又一個 IDE，繼續用你慣用的。",
+      "subtitle": "Clipy 接進你本來就在寫程式的工具。指向一個網址，就能上線。",
+      "items": "Claude Code,Cursor,Codex,GitHub,ZIP 上傳"
+    },
+    "automated": {
+      "title": "一行指令，全程自動。",
+      "subtitle": "Clipy 讀取你的 repo、辨識框架、產生 build 計畫、在沙箱中帶健康檢查地建置，然後上線到 clipy.app 子網域。",
+      "step1Title": "辨識",
+      "step1Body": "靜態網站、Next.js、Node、Python 或 Dockerfile——Clipy 自動辨識 App 類型與進入點。",
+      "step2Title": "建置",
+      "step2Body": "在沙箱中依你的相依套件建置，上傳時自動排除 node_modules、.git 與快取。",
+      "step3Title": "上線",
+      "step3Body": "健康檢查通過、配置 HTTPS 與子網域，App 隨即上線——失敗則給你結構化的修復提示。"
+    },
+    "operate": {
+      "title": "你經營的是 App，不是伺服器。",
+      "subtitle": "控制台顯示真實用戶、回訪率、每月成本與狀態。出狀況時，Clipy 會開一張修復任務，讓你直接丟回編輯器處理。",
+      "metricUsers": "活躍用戶",
+      "metricRetain": "7 日留存",
+      "metricCost": "每月成本",
+      "metricStatus": "狀態",
+      "statusOnline": "運行中"
+    },
+    "discover": {
+      "title": "被人使用的作品，被人記住的名字。",
+      "subtitle": "發布的 App 會上架到「探索」——訪客能實際打開的真實 App，不只是截圖。發布紀錄、上線時間與已驗證的使用量，都會自動記進你的創作者檔案。",
+      "cta": "前往探索"
+    },
+    "cta": {
+      "title": "在任何地方開發，在 Clipy 上線。",
+      "subtitle": "免信用卡。測試期間 0% 平台抽成。",
+      "button": "立即部署"
+    }
+  },
+  "deploy": {
+    "title": "一行指令，App 就上線。",
+    "subtitle": "讓你的 AI 助手指向 Clipy，或上傳 repo、ZIP。build、HTTPS 與網域都由我們處理。",
+    "sourcesTitle": "從任何地方部署",
+    "sources": "Claude Code,Cursor,Codex,GitHub repo,ZIP 上傳",
+    "typesTitle": "支援的 App 類型",
+    "types": "靜態 HTML/CSS/JS,Next.js,Node（Express / NestJS）,Python（FastAPI / Flask / Django）,Dockerfile 容器",
+    "stepsTitle": "部署流程",
+    "step1": "準備一個能運行、提供 HTTP 或靜態檔案的 Web App。",
+    "step2": "把部署 prompt 丟給你的 AI 工具，或直接上傳 ZIP。",
+    "step3": "Clipy 產生 build 計畫，在受限的沙箱環境中建置。",
+    "step4": "執行健康檢查，App 隨即上線到 clipy.app 子網域。",
+    "cta": "開始部署"
+  },
+  "discover": {
+    "title": "探索在 Clipy 上打造的 App。",
+    "subtitle": "真實、運行中、你現在就能打開的 App——由用 AI 開發的創作者發布。不是截圖。",
+    "online": "運行中",
+    "users": "位用戶",
+    "retain": "7 日留存",
+    "empty": "目前還沒有發布的 App。成為第一個——部署並發布就會出現在這裡。",
+    "cta": "部署你的 App"
+  },
+  "about": {
+    "title": "為 AI 打造的 App 而生的部署與託管控制平面。",
+    "body1": "Clipy.dev 為一種全新的軟體開發方式而存在：你向 AI 編碼助手描述需求，它寫出 App，Clipy 則負責把程式碼變成運行中的產品。",
+    "body2": "我們處理打包、建置、健康檢查、網域、HTTPS、日誌與執行環境——讓你經營的是 App，而不是伺服器。",
+    "body3": "Clipy.dev 正在公開測試中。測試期間 0% 平台抽成；第三方金流手續費仍適用。"
+  },
+  "changelog": {
+    "title": "更新日誌",
+    "subtitle": "Clipy.dev 的最新動態。",
+    "entries": "多語系介面（English / 中文），可在頁首直接切換語言。|行銷網站改以 AI 部署流程為核心重新設計。|GitHub OAuth 與電子郵件登入，推送到 main 自動部署。"
+  },
+  "footer": {
+    "tagline": "為 AI 打造的 App 提供一鍵部署。",
+    "product": "產品",
+    "company": "公司",
+    "legal": "法律",
+    "deploy": "部署",
+    "pricing": "定價",
+    "docs": "文件",
+    "discover": "探索",
+    "about": "關於",
+    "changelog": "更新日誌",
+    "privacy": "隱私權",
+    "terms": "服務條款",
+    "rights": "版權所有。"
+  }
+}

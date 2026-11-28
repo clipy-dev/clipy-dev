@@ -1,0 +1,103 @@
+{
+  "nav": {
+    "discover": "Discover",
+    "deploy": "Deploy",
+    "pricing": "Pricing",
+    "docs": "Docs",
+    "signIn": "Sign in",
+    "dashboard": "Dashboard",
+    "language": "Language"
+  },
+  "home": {
+    "hero": {
+      "badge": "Public beta",
+      "title": "From one prompt to a live product.",
+      "subtitle": "Clipy.dev turns the app your AI assistant just wrote into a running website — build, HTTPS, domain, logs and metrics, fully automated.",
+      "ctaPrimary": "Deploy now",
+      "ctaSecondary": "Read the docs"
+    },
+    "tools": {
+      "title": "Not another IDE. Keep yours.",
+      "subtitle": "Clipy plugs into the tools you already code in. Point any of them at one URL and ship.",
+      "items": "Claude Code,Cursor,Codex,GitHub,ZIP upload"
+    },
+    "automated": {
+      "title": "One line. Fully automated.",
+      "subtitle": "Clipy reads your repo, detects the framework, generates a build plan, runs a constrained build with health checks, and puts it live on a clipy.app subdomain.",
+      "step1Title": "Detect",
+      "step1Body": "Static, Next.js, Node, Python or a Dockerfile — Clipy recognises the app type and its entry point.",
+      "step2Title": "Build",
+      "step2Body": "A sandboxed build runs with your dependencies, excluding node_modules, .git and caches from the upload.",
+      "step3Title": "Go live",
+      "step3Body": "Health check passes, HTTPS and the subdomain are provisioned, and the app is online — or you get structured fix hints."
+    },
+    "operate": {
+      "title": "You operate the app, not the server.",
+      "subtitle": "Your dashboard shows real users, repeat rate, monthly cost and status. When something breaks, Clipy opens a repair task you can hand straight back to your editor.",
+      "metricUsers": "Active users",
+      "metricRetain": "7-day retention",
+      "metricCost": "Monthly cost",
+      "metricStatus": "Status",
+      "statusOnline": "Online"
+    },
+    "discover": {
+      "title": "Work that gets used. A name that gets known.",
+      "subtitle": "Published apps go live on Discover — real apps visitors can open, not just screenshots. Releases, uptime and verified usage are recorded automatically on your creator profile.",
+      "cta": "Explore Discover"
+    },
+    "cta": {
+      "title": "Build anywhere. Launch on Clipy.",
+      "subtitle": "No credit card. 0% platform fee during beta.",
+      "button": "Deploy now"
+    }
+  },
+  "deploy": {
+    "title": "One line. Your app goes live.",
+    "subtitle": "Point your AI assistant at Clipy, or upload a repo or ZIP. We handle the build, HTTPS and domain.",
+    "sourcesTitle": "Deploy from anywhere",
+    "sources": "Claude Code,Cursor,Codex,GitHub repo,ZIP upload",
+    "typesTitle": "Supported app types",
+    "types": "Static HTML/CSS/JS,Next.js,Node (Express / NestJS),Python (FastAPI / Flask / Django),Dockerfile container",
+    "stepsTitle": "How a deploy works",
+    "step1": "Prepare a runnable web app that serves HTTP or static files.",
+    "step2": "Send the deploy prompt to your AI tool, or upload a ZIP.",
+    "step3": "Clipy generates a build plan and runs a constrained, sandboxed build.",
+    "step4": "A health check runs, then your app goes live on a clipy.app subdomain.",
+    "cta": "Start a deploy"
+  },
+  "discover": {
+    "title": "Discover apps built on Clipy.",
+    "subtitle": "Real, running apps you can open right now — published by creators shipping with AI. Not screenshots.",
+    "online": "Online",
+    "users": "users",
+    "retain": "7d retain",
+    "empty": "No published apps yet. Be the first — deploy and publish to appear here.",
+    "cta": "Deploy your app"
+  },
+  "about": {
+    "title": "A deploy and hosting control plane for AI-built apps.",
+    "body1": "Clipy.dev exists for a new way of building software: you describe what you want to an AI coding assistant, it writes the app, and Clipy takes it from code to a running product.",
+    "body2": "We handle packaging, builds, health checks, domains, HTTPS, logs and runtime — so you operate the app, not the server.",
+    "body3": "Clipy.dev is in public beta. 0% platform fee during beta; third-party payment fees still apply."
+  },
+  "changelog": {
+    "title": "Changelog",
+    "subtitle": "What's new on Clipy.dev.",
+    "entries": "Multi-language UI (English / 中文) with an in-header language switch.|Marketing site aligned around the AI-deploy workflow.|GitHub OAuth and email sign-in, auto-deploy from pushes to main."
+  },
+  "footer": {
+    "tagline": "One-command deploys for AI-built apps.",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "deploy": "Deploy",
+    "pricing": "Pricing",
+    "docs": "Docs",
+    "discover": "Discover",
+    "about": "About",
+    "changelog": "Changelog",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "rights": "All rights reserved."
+  }
+}
