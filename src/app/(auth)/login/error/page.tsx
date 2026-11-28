@@ -5,8 +5,15 @@ import { Button } from "@/components/ui/button";
 
 export const metadata = { title: "Sign-in error" };
 
+type ErrorInfo = { title: string; detail: string };
+
+const DEFAULT: ErrorInfo = {
+  title: "Something went wrong",
+  detail: "We couldn't sign you in. Please try again.",
+};
+
 /** Human-friendly copy for the error codes Auth.js can emit. */
-const MESSAGES: Record<string, { title: string; detail: string }> = {
+const MESSAGES: Record<string, ErrorInfo> = {
   Configuration: {
     title: "Server configuration problem",
     detail:
@@ -36,10 +43,6 @@ const MESSAGES: Record<string, { title: string; detail: string }> = {
     detail:
       "An account with this email already exists using a different sign-in method.",
   },
-  Default: {
-    title: "Something went wrong",
-    detail: "We couldn't sign you in. Please try again.",
-  },
 };
 
 export default async function LoginErrorPage({
@@ -48,7 +51,7 @@ export default async function LoginErrorPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const { error } = await searchParams;
-  const info = (error && MESSAGES[error]) || MESSAGES.Default;
+  const info: ErrorInfo = (error ? MESSAGES[error] : undefined) ?? DEFAULT;
 
   return (
     <main className="flex min-h-screen items-center justify-center px-6">
