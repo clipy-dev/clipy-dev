@@ -6,11 +6,12 @@
     "docs": "文件",
     "signIn": "登入",
     "dashboard": "控制台",
-    "language": "語言"
+    "language": "語言",
+    "github": "GitHub"
   },
   "home": {
     "hero": {
-      "badge": "公開測試中",
+      "badge": "永久免費 · 開源",
       "title": "一句 prompt，變成上線的產品。",
       "subtitle": "Clipy.dev 把你的 AI 助手剛寫好的 App 直接變成運行中的網站——build、HTTPS、網域、日誌與數據，全部自動完成。",
       "ctaPrimary": "立即部署",
@@ -84,6 +85,32 @@
     "title": "更新日誌",
     "subtitle": "Clipy.dev 的最新動態。",
     "entries": "多語系介面（English / 中文），可在頁首直接切換語言。|行銷網站改以 AI 部署流程為核心重新設計。|GitHub OAuth 與電子郵件登入，推送到 main 自動部署。"
+  },
+  "pricing": {
+    "badge": "永久免費",
+    "title": "所有功能，永久免費。",
+    "subtitle": "Clipy.dev 永久免費、完全開源。沒有分級、不需信用卡、沒有陷阱。",
+    "planName": "永久免費",
+    "planPrice": "$0",
+    "planPeriod": "永久",
+    "features": "無限次部署|無限個專案|免費 *.clipy.app 子網域|自動 HTTPS|GitHub 自動部署與 ZIP 上傳|日誌、數據與用量儀表板|發布到探索|加密的機密變數",
+    "cta": "開始打造",
+    "ossTitle": "由裡到外，完全開源。",
+    "ossBody": "Clipy.dev 的每一行程式碼都是公開的。你可以閱讀、自架、送 PR 或 fork——沒有鎖定，平台是你的。",
+    "ossCta": "到 GitHub 點星"
+  },
+  "docs": {
+    "title": "文件",
+    "subtitle": "在 Clipy.dev 上線第一個 App 所需的一切。",
+    "s1Title": "用 ZIP 上傳部署",
+    "s1Body": "最快的上線方式。在控制台建立專案，然後把 build 好的 App 打包成 .zip 拖放上傳。Clipy 會解壓、把每個檔案上傳到儲存空間，並立即在 your-project.clipy.app 提供服務。壓縮檔根目錄需有 index.html（靜態）或 package.json（App），單次上傳上限 100 MB。",
+    "s2Title": "GitHub 自動部署",
+    "s2Body": "連結一個 repo，之後每次推送到正式分支都會觸發一次帶簽章、已驗證的部署——完全不用設定 CI。",
+    "s3Title": "網域與 HTTPS",
+    "s3Body": "每個專案都有免費的 *.clipy.app 子網域與自動 HTTPS。你隨時可以在專案設定裡掛上自己的自訂網域。",
+    "s4Title": "環境變數",
+    "s4Body": "依環境（正式、預覽、開發）儲存機密。每個值在寫入資料庫前都以 AES-256-GCM 加密，只有在 build 時才解密。",
+    "cta": "登入，一分鐘內部署你的第一個 App。"
   },
   "footer": {
     "tagline": "為 AI 打造的 App 提供一鍵部署。",

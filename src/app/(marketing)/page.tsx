@@ -11,17 +11,18 @@ export default async function HomePage() {
   return (
     <main className="mx-auto max-w-6xl px-6">
       {/* Hero */}
-      <section className="flex flex-col items-center justify-center py-28 text-center">
-        <span className="mb-5 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
+      <section className="relative flex flex-col items-center justify-center py-32 text-center">
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] hero-glow" />
+        <span className="mb-6 animate-fade-up rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
           {t("hero.badge")}
         </span>
-        <h1 className="max-w-3xl text-balance text-5xl font-bold tracking-tight sm:text-6xl">
+        <h1 className="max-w-4xl animate-fade-up text-balance text-5xl font-semibold tracking-tight sm:text-7xl">
           {t("hero.title")}
         </h1>
-        <p className="mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
+        <p className="mt-6 max-w-2xl animate-fade-up-slow text-balance text-lg text-muted-foreground sm:text-xl">
           {t("hero.subtitle")}
         </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-10 flex animate-fade-up-slow flex-wrap items-center justify-center gap-3">
           <Link href="/deploy">
             <Button size="lg" className="gap-2">
               <Rocket className="size-4" />

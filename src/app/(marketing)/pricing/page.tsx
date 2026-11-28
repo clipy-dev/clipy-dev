@@ -1,118 +1,86 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, Rocket, Github } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
-export const metadata = {
-  title: "Pricing",
-  description: "Simple, transparent pricing for Clipy.dev.",
-};
+const REPO_URL = "https://github.com/clipy-dev/clipy-dev";
 
-const PLANS = [
-  {
-    name: "Hobby",
-    price: "$0",
-    period: "/mo",
-    description: "For personal projects and experiments.",
-    features: [
-      "Unlimited static deployments",
-      "1 concurrent build",
-      "100 GB bandwidth",
-      "Free *.clipy.dev subdomains",
-      "Automatic HTTPS",
-    ],
-    cta: "Start free",
-    highlighted: false,
-  },
-  {
-    name: "Pro",
-    price: "$20",
-    period: "/mo",
-    description: "For professionals shipping to production.",
-    features: [
-      "Everything in Hobby",
-      "Custom domains",
-      "5 concurrent builds",
-      "1 TB bandwidth",
-      "Password-protected previews",
-      "Email support",
-    ],
-    cta: "Upgrade to Pro",
-    highlighted: true,
-  },
-  {
-    name: "Enterprise",
-    price: "Custom",
-    period: "",
-    description: "For teams with advanced needs.",
-    features: [
-      "Everything in Pro",
-      "SSO / SAML",
-      "Dedicated build capacity",
-      "SLA & priority support",
-      "Audit logs",
-    ],
-    cta: "Contact sales",
-    highlighted: false,
-  },
-];
+export async function generateMetadata() {
+  const t = await getTranslations("nav");
+  return { title: t("pricing") };
+}
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const t = await getTranslations("pricing");
+  const features = t("features").split("|");
+
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold tracking-tight">
-          Simple, transparent pricing
-        </h1>
-        <p className="mt-3 text-lg text-muted-foreground">
-          Start free. Upgrade when you grow.
-        </p>
-      </div>
+    <main className="relative mx-auto max-w-4xl px-6 py-24">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 hero-glow" />
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
-        {PLANS.map((plan) => (
-          <div
-            key={plan.name}
-            className={cn(
-              "flex flex-col rounded-2xl border p-8",
-              plan.highlighted
-                ? "border-primary shadow-lg"
-                : "border-border",
-            )}
-          >
-            {plan.highlighted && (
-              <span className="mb-4 w-fit rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
-                Most popular
-              </span>
-            )}
-            <h2 className="text-lg font-semibold">{plan.name}</h2>
-            <div className="mt-2 flex items-baseline gap-1">
-              <span className="text-4xl font-bold">{plan.price}</span>
-              <span className="text-muted-foreground">{plan.period}</span>
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {plan.description}
-            </p>
-            <ul className="mt-6 flex-1 space-y-3">
-              {plan.features.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm">
-                  <Check className="mt-0.5 size-4 shrink-0 text-green-500" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <Link href="/login" className="mt-8">
-              <Button
-                className="w-full"
-                variant={plan.highlighted ? "default" : "outline"}
-              >
-                {plan.cta}
-              </Button>
-            </Link>
+      <section className="relative text-center animate-fade-up">
+        <span className="inline-flex rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
+          {t("badge")}
+        </span>
+        <h1 className="mt-5 text-balance text-5xl font-semibold tracking-tight">
+          {t("title")}
+        </h1>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
+          {t("subtitle")}
+        </p>
+      </section>
+
+      {/* The one and only plan */}
+      <section className="relative mx-auto mt-14 max-w-md animate-fade-up-slow">
+        <div className="glass rounded-3xl border border-border p-8 shadow-xl">
+          <h2 className="text-lg font-medium text-muted-foreground">
+            {t("planName")}
+          </h2>
+          <div className="mt-2 flex items-baseline gap-2">
+            <span className="text-6xl font-semibold tracking-tight">
+              {t("planPrice")}
+            </span>
+            <span className="text-muted-foreground">/ {t("planPeriod")}</span>
           </div>
-        ))}
-      </div>
+          <ul className="mt-8 space-y-3">
+            {features.map((f) => (
+              <li key={f} className="flex items-start gap-3 text-sm">
+                <Check className="mt-0.5 size-4 shrink-0 text-brand" />
+                {f}
+              </li>
+            ))}
+          </ul>
+          <Link href="/login" className="mt-8 block">
+            <Button size="lg" className="w-full gap-2">
+              <Rocket className="size-4" />
+              {t("cta")}
+            </Button>
+          </Link>
+        </div>
+      </section>
+
+      {/* Open source */}
+      <section className="relative mt-20 rounded-3xl border border-border p-10 text-center">
+        <Github className="mx-auto size-8" />
+        <h2 className="mt-4 text-3xl font-semibold tracking-tight">
+          {t("ossTitle")}
+        </h2>
+        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
+          {t("ossBody")}
+        </p>
+        <a
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-block"
+        >
+          <Button variant="outline" size="lg" className="gap-2">
+            <Github className="size-4" />
+            {t("ossCta")}
+          </Button>
+        </a>
+      </section>
     </main>
   );
 }

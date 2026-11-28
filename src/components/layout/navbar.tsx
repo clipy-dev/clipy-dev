@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { Rocket } from "lucide-react";
+import { Rocket, Github } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Button } from "@/components/ui/button";
 import { LanguageToggle } from "@/components/layout/language-toggle";
 import { auth } from "@/lib/auth";
+
+const REPO_URL = "https://github.com/clipy-dev/clipy-dev";
 
 /** Shared marketing-site top navigation. */
 export async function Navbar() {
@@ -33,6 +35,17 @@ export async function Navbar() {
               </Button>
             </Link>
           ))}
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("github")}
+            className="hidden sm:block"
+          >
+            <Button variant="ghost" size="icon">
+              <Github className="size-4" />
+            </Button>
+          </a>
           <div className="mx-1">
             <LanguageToggle />
           </div>

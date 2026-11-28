@@ -6,11 +6,12 @@
     "docs": "Docs",
     "signIn": "Sign in",
     "dashboard": "Dashboard",
-    "language": "Language"
+    "language": "Language",
+    "github": "GitHub"
   },
   "home": {
     "hero": {
-      "badge": "Public beta",
+      "badge": "Free forever · Open source",
       "title": "From one prompt to a live product.",
       "subtitle": "Clipy.dev turns the app your AI assistant just wrote into a running website — build, HTTPS, domain, logs and metrics, fully automated.",
       "ctaPrimary": "Deploy now",
@@ -84,6 +85,32 @@
     "title": "Changelog",
     "subtitle": "What's new on Clipy.dev.",
     "entries": "Multi-language UI (English / 中文) with an in-header language switch.|Marketing site aligned around the AI-deploy workflow.|GitHub OAuth and email sign-in, auto-deploy from pushes to main."
+  },
+  "pricing": {
+    "badge": "Free forever",
+    "title": "Everything. Free, forever.",
+    "subtitle": "Clipy.dev is permanently free and fully open source. No tiers, no credit card, no catch.",
+    "planName": "Free forever",
+    "planPrice": "$0",
+    "planPeriod": "forever",
+    "features": "Unlimited deployments|Unlimited projects|Free *.clipy.app subdomains|Automatic HTTPS|GitHub auto-deploy & ZIP upload|Logs, metrics & usage dashboard|Publish to Discover|Encrypted secrets",
+    "cta": "Start building",
+    "ossTitle": "Open source, top to bottom.",
+    "ossBody": "Every line of Clipy.dev is public. Read it, self-host it, send a pull request, or fork it — no lock-in, the platform is yours.",
+    "ossCta": "Star on GitHub"
+  },
+  "docs": {
+    "title": "Documentation",
+    "subtitle": "Everything you need to ship your first app on Clipy.dev.",
+    "s1Title": "Deploy with a ZIP upload",
+    "s1Body": "The fastest way to go live. Create a project in your dashboard, then drag and drop a .zip of your built app. Clipy extracts it, uploads every file to storage, and serves it instantly at your-project.clipy.app. Your archive needs an index.html (static) or a package.json (apps) at its root, up to 100 MB per upload.",
+    "s2Title": "Automatic GitHub deploys",
+    "s2Body": "Connect a repository and every push to your production branch triggers a signed, verified deployment — no CI config required.",
+    "s3Title": "Domains & HTTPS",
+    "s3Body": "Every project gets a free *.clipy.app subdomain with automatic HTTPS. Attach your own custom domain from project settings at any time.",
+    "s4Title": "Environment variables",
+    "s4Body": "Store secrets per environment (production, preview, development). Every value is encrypted with AES-256-GCM before it touches the database and is decrypted only at build time.",
+    "cta": "Sign in and deploy your first app in under a minute."
   },
   "footer": {
     "tagline": "One-command deploys for AI-built apps.",
